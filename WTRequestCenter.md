@@ -7,10 +7,11 @@
 @implementation ViewController
 -(void)request{
 self.myOperation = [WTRequestCenter testGetWithURL:@"http://www.sina.com.cn"
-                                            parameters:nil
-                                              finished:^(NSURLResponse *response, NSData *data) {
+                                        parameters:nil
+                                          finished:^(NSURLResponse *response, NSData *data) {
                                                   NSLog(@"----------finish--------");
-                                              } failed:nil];
+                                              }failed:nil];
+                                            
     [self.myOperation cancel];
     self.myOperation = [WTRequestCenter testGetWithURL:@"http://www.sina.com.cn"
                                             parameters:nil
