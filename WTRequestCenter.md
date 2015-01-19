@@ -16,9 +16,9 @@ __weak ViewController *weakSelf = self;
 
 
 [WTRequestCenter getWithURL:@"url"
-                     parameters:nil
-                       finished:self.responseBlock
-                         failed:nil];
+                 parameters:nil
+                   finished:self.responseBlock
+                     failed:nil];
 }
 @end
 ```
