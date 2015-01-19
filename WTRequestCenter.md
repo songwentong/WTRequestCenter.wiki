@@ -5,6 +5,7 @@
 @property (nonatomic, strong) WTRequestFinishedBlock responseBlock;
 @end
 @implementation ViewController
+-(void)request{
 __weak ViewController *weakSelf = self;
     self.responseBlock = ^(NSURLResponse *response, NSData *data) {
         if (weakSelf) {
@@ -12,5 +13,12 @@ __weak ViewController *weakSelf = self;
             // do anything;
         }
     };
+
+
+[WTRequestCenter getWithURL:@"url"
+                     parameters:nil
+                       finished:self.responseBlock
+                         failed:nil];
+}
 @end
 ```
