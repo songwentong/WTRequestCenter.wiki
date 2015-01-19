@@ -2,23 +2,21 @@
 
 ```objective-C
 @interface ViewController ()
-@property (nonatomic, strong) WTRequestFinishedBlock responseBlock;
+@property (nonatomic, strong) WTURLRequestOperation *myOperation;
 @end
 @implementation ViewController
 -(void)request{
-__weak ViewController *weakSelf = self;
-    self.responseBlock = ^(NSURLResponse *response, NSData *data) {
-        if (weakSelf) {
-            __strong ViewController *strongSelf = weakSelf;
-            // do anything;
-        }
-    };
-
-
-[WTRequestCenter getWithURL:@"url"
-                 parameters:nil
-                   finished:self.responseBlock
-                     failed:nil];
+self.myOperation = [WTRequestCenter testGetWithURL:@"http://www.sina.com.cn"
+                                            parameters:nil
+                                              finished:^(NSURLResponse *response, NSData *data) {
+                                                  NSLog(@"----------finish--------");
+                                              } failed:nil];
+    [self.myOperation cancel];
+    self.myOperation = [WTRequestCenter testGetWithURL:@"http://www.sina.com.cn"
+                                            parameters:nil
+                                              finished:^(NSURLResponse *response, NSData *data) {
+                                                  NSLog(@"----------finish--------");
+                                              } failed:nil];
 }
 @end
 ```
