@@ -1,2 +1,1 @@
-Welcome to the WTRequestCenter wiki!
-test
+注意：在网络非常不好的情况下访问会失败，错误号是1005
